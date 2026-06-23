@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第4章 标识与定位技术 – 物联网系统习题题库</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch5_物联网通信技术.html" rel="next">
+<link href="./ch3_传感与检测技术.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch4_标识与定位技术.html"><span class="chapter-title">第4章 标识与定位技术</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">物联网系统习题题库</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/hugswangyu/iot-exam-prep" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1_绪论.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第1章 绪论</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2_物联网体系结构.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第2章 物联网体系结构</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3_传感与检测技术.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第3章 传感与检测技术</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4_标识与定位技术.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">第4章 标识与定位技术</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5_物联网通信技术.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第5章 物联网通信技术</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6_物联网数据处理.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第6章 物联网数据处理</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#一选择题" id="toc-一选择题" class="nav-link active" data-scroll-target="#一选择题">一、选择题</a>
+  <ul class="collapse">
+  <li><a href="#年欧洲共同体在12位upc-a码基础上开发出与upc码兼容的-码" id="toc-年欧洲共同体在12位upc-a码基础上开发出与upc码兼容的-码" class="nav-link" data-scroll-target="#年欧洲共同体在12位upc-a码基础上开发出与upc码兼容的-码">1. 1977年，欧洲共同体在12位UPC-A码基础上，开发出与UPC码兼容的（ ）码：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词" id="toc-背诵关键词" class="nav-link" data-scroll-target="#背诵关键词">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#建立全球统一标识系统促进国际贸易的机构是" id="toc-建立全球统一标识系统促进国际贸易的机构是" class="nav-link" data-scroll-target="#建立全球统一标识系统促进国际贸易的机构是">2. 建立全球统一标识系统、促进国际贸易的机构是（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-1" id="toc-背诵关键词-1" class="nav-link" data-scroll-target="#背诵关键词-1">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#在中国大陆ean-13厂商识别代码由-位数字组成" id="toc-在中国大陆ean-13厂商识别代码由-位数字组成" class="nav-link" data-scroll-target="#在中国大陆ean-13厂商识别代码由-位数字组成">3. 在中国大陆，EAN-13厂商识别代码由（ ）位数字组成：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-2" id="toc-背诵关键词-2" class="nav-link" data-scroll-target="#背诵关键词-2">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#编码方式属于模块组配编码法的码制是" id="toc-编码方式属于模块组配编码法的码制是" class="nav-link" data-scroll-target="#编码方式属于模块组配编码法的码制是">4. 编码方式属于模块组配编码法的码制是（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-3" id="toc-背诵关键词-3" class="nav-link" data-scroll-target="#背诵关键词-3">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#关于二维条形码以下说法正确的是" id="toc-关于二维条形码以下说法正确的是" class="nav-link" data-scroll-target="#关于二维条形码以下说法正确的是">5. 关于二维条形码，以下说法正确的是（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-4" id="toc-背诵关键词-4" class="nav-link" data-scroll-target="#背诵关键词-4">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#使用微信对商家提供的二维条形码进行扫码付款该扫描过程属于" id="toc-使用微信对商家提供的二维条形码进行扫码付款该扫描过程属于" class="nav-link" data-scroll-target="#使用微信对商家提供的二维条形码进行扫码付款该扫描过程属于">6. 使用微信对商家提供的二维条形码进行扫码付款，该扫描过程属于（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-5" id="toc-背诵关键词-5" class="nav-link" data-scroll-target="#背诵关键词-5">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#使用手机扫描qr二维条形码的原理是基于" id="toc-使用手机扫描qr二维条形码的原理是基于" class="nav-link" data-scroll-target="#使用手机扫描qr二维条形码的原理是基于">7. 使用手机扫描QR二维条形码的原理是基于（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-6" id="toc-背诵关键词-6" class="nav-link" data-scroll-target="#背诵关键词-6">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#rfid系统中无源标签的能耗从何而来" id="toc-rfid系统中无源标签的能耗从何而来" class="nav-link" data-scroll-target="#rfid系统中无源标签的能耗从何而来">8. RFID系统中，无源标签的能耗从何而来：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-7" id="toc-背诵关键词-7" class="nav-link" data-scroll-target="#背诵关键词-7">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#在rfid系统中一般采用-法来解决碰撞" id="toc-在rfid系统中一般采用-法来解决碰撞" class="nav-link" data-scroll-target="#在rfid系统中一般采用-法来解决碰撞">9. 在RFID系统中，一般采用（ ）法来解决碰撞：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-8" id="toc-背诵关键词-8" class="nav-link" data-scroll-target="#背诵关键词-8">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#在铁路机车车号识别系统中安装在铁轨中间的是" id="toc-在铁路机车车号识别系统中安装在铁轨中间的是" class="nav-link" data-scroll-target="#在铁路机车车号识别系统中安装在铁轨中间的是">10. 在铁路机车车号识别系统中，安装在铁轨中间的是（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-9" id="toc-背诵关键词-9" class="nav-link" data-scroll-target="#背诵关键词-9">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#在基本二进制算法中为了从n个标签中找出唯一一个标签需要进行多次请求其平均次数l为" id="toc-在基本二进制算法中为了从n个标签中找出唯一一个标签需要进行多次请求其平均次数l为" class="nav-link" data-scroll-target="#在基本二进制算法中为了从n个标签中找出唯一一个标签需要进行多次请求其平均次数l为">11. 在基本二进制算法中，为了从N个标签中找出唯一一个标签，需要进行多次请求，其平均次数L为（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-10" id="toc-背诵关键词-10" class="nav-link" data-scroll-target="#背诵关键词-10">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#在纯aloha算法中假设电子标签在t时刻向阅读器发送数据与阅读器通信时间为t0则碰撞时间为" id="toc-在纯aloha算法中假设电子标签在t时刻向阅读器发送数据与阅读器通信时间为t0则碰撞时间为" class="nav-link" data-scroll-target="#在纯aloha算法中假设电子标签在t时刻向阅读器发送数据与阅读器通信时间为t0则碰撞时间为">12. 在纯ALOHA算法中，假设电子标签在t时刻向阅读器发送数据，与阅读器通信时间为T0，则碰撞时间为（ ）：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-11" id="toc-背诵关键词-11" class="nav-link" data-scroll-target="#背诵关键词-11">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#是电子标签的一个重要组成部分主要负责存储标签内部信息还负责对标签接收和发送的信号做处理" id="toc-是电子标签的一个重要组成部分主要负责存储标签内部信息还负责对标签接收和发送的信号做处理" class="nav-link" data-scroll-target="#是电子标签的一个重要组成部分主要负责存储标签内部信息还负责对标签接收和发送的信号做处理">13. （ ）是电子标签的一个重要组成部分，主要负责存储标签内部信息，还负责对标签接收和发送的信号做处理：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-12" id="toc-背诵关键词-12" class="nav-link" data-scroll-target="#背诵关键词-12">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#空间定位系统的设计方案中通常包括-部分地面监控部分和用户接收部分" id="toc-空间定位系统的设计方案中通常包括-部分地面监控部分和用户接收部分" class="nav-link" data-scroll-target="#空间定位系统的设计方案中通常包括-部分地面监控部分和用户接收部分">14. 空间定位系统的设计方案中通常包括（ ）部分、地面监控部分和用户接收部分：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-13" id="toc-背诵关键词-13" class="nav-link" data-scroll-target="#背诵关键词-13">背诵关键词</a></li>
+  </ul></li>
+  <li><a href="#移动终端实施空间定位最少需要接收-导航卫星的信号" id="toc-移动终端实施空间定位最少需要接收-导航卫星的信号" class="nav-link" data-scroll-target="#移动终端实施空间定位最少需要接收-导航卫星的信号">15. 移动终端实施空间定位最少需要接收（ ）导航卫星的信号：</a>
+  <ul class="collapse">
+  <li><a href="#背诵关键词-14" id="toc-背诵关键词-14" class="nav-link" data-scroll-target="#背诵关键词-14">背诵关键词</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#二简答题" id="toc-二简答题" class="nav-link" data-scroll-target="#二简答题">二、简答题</a>
+  <ul class="collapse">
+  <li><a href="#简述一维条码的分类以及编码方式" id="toc-简述一维条码的分类以及编码方式" class="nav-link" data-scroll-target="#简述一维条码的分类以及编码方式">1. 简述一维条码的分类以及编码方式。</a>
+  <ul class="collapse">
+  <li><a href="#考点" id="toc-考点" class="nav-link" data-scroll-target="#考点">考点</a></li>
+  <li><a href="#答案逻辑" id="toc-答案逻辑" class="nav-link" data-scroll-target="#答案逻辑">答案逻辑</a></li>
+  <li><a href="#背诵关键词-15" id="toc-背诵关键词-15" class="nav-link" data-scroll-target="#背诵关键词-15">背诵关键词</a></li>
+  <li><a href="#简化背诵版" id="toc-简化背诵版" class="nav-link" data-scroll-target="#简化背诵版">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#简述upc与ean码的应用" id="toc-简述upc与ean码的应用" class="nav-link" data-scroll-target="#简述upc与ean码的应用">2. 简述UPC与EAN码的应用。</a>
+  <ul class="collapse">
+  <li><a href="#考点-1" id="toc-考点-1" class="nav-link" data-scroll-target="#考点-1">考点</a></li>
+  <li><a href="#答案逻辑-1" id="toc-答案逻辑-1" class="nav-link" data-scroll-target="#答案逻辑-1">答案逻辑</a></li>
+  <li><a href="#背诵关键词-16" id="toc-背诵关键词-16" class="nav-link" data-scroll-target="#背诵关键词-16">背诵关键词</a></li>
+  <li><a href="#简化背诵版-1" id="toc-简化背诵版-1" class="nav-link" data-scroll-target="#简化背诵版-1">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#upc和ean的共同符号特征有哪些" id="toc-upc和ean的共同符号特征有哪些" class="nav-link" data-scroll-target="#upc和ean的共同符号特征有哪些">3. UPC和EAN的共同符号特征有哪些？</a>
+  <ul class="collapse">
+  <li><a href="#考点-2" id="toc-考点-2" class="nav-link" data-scroll-target="#考点-2">考点</a></li>
+  <li><a href="#答案逻辑-2" id="toc-答案逻辑-2" class="nav-link" data-scroll-target="#答案逻辑-2">答案逻辑</a></li>
+  <li><a href="#背诵关键词-17" id="toc-背诵关键词-17" class="nav-link" data-scroll-target="#背诵关键词-17">背诵关键词</a></li>
+  <li><a href="#简化背诵版-2" id="toc-简化背诵版-2" class="nav-link" data-scroll-target="#简化背诵版-2">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#假设编码系统字符为0厂商识别代码为012320商品项目代码为0007试将其表示成upc-e形式" id="toc-假设编码系统字符为0厂商识别代码为012320商品项目代码为0007试将其表示成upc-e形式" class="nav-link" data-scroll-target="#假设编码系统字符为0厂商识别代码为012320商品项目代码为0007试将其表示成upc-e形式">4. 假设编码系统字符为”0”，厂商识别代码为012320，商品项目代码为0007，试将其表示成UPC-E形式。</a>
+  <ul class="collapse">
+  <li><a href="#考点-3" id="toc-考点-3" class="nav-link" data-scroll-target="#考点-3">考点</a></li>
+  <li><a href="#答案逻辑-3" id="toc-答案逻辑-3" class="nav-link" data-scroll-target="#答案逻辑-3">答案逻辑</a></li>
+  <li><a href="#背诵关键词-18" id="toc-背诵关键词-18" class="nav-link" data-scroll-target="#背诵关键词-18">背诵关键词</a></li>
+  <li><a href="#简化背诵版-3" id="toc-简化背诵版-3" class="nav-link" data-scroll-target="#简化背诵版-3">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#行排式二维条码与矩阵式二维条码的编码原理有何不同" id="toc-行排式二维条码与矩阵式二维条码的编码原理有何不同" class="nav-link" data-scroll-target="#行排式二维条码与矩阵式二维条码的编码原理有何不同">5. 行排式二维条码与矩阵式二维条码的编码原理有何不同？</a>
+  <ul class="collapse">
+  <li><a href="#考点-4" id="toc-考点-4" class="nav-link" data-scroll-target="#考点-4">考点</a></li>
+  <li><a href="#答案逻辑-4" id="toc-答案逻辑-4" class="nav-link" data-scroll-target="#答案逻辑-4">答案逻辑</a></li>
+  <li><a href="#背诵关键词-19" id="toc-背诵关键词-19" class="nav-link" data-scroll-target="#背诵关键词-19">背诵关键词</a></li>
+  <li><a href="#简化背诵版-4" id="toc-简化背诵版-4" class="nav-link" data-scroll-target="#简化背诵版-4">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#试对数字012345678901234516个数字字符进行编码生成qr码" id="toc-试对数字012345678901234516个数字字符进行编码生成qr码" class="nav-link" data-scroll-target="#试对数字012345678901234516个数字字符进行编码生成qr码">6. 试对数字0123456789012345（16个数字字符）进行编码，生成QR码。</a>
+  <ul class="collapse">
+  <li><a href="#考点-5" id="toc-考点-5" class="nav-link" data-scroll-target="#考点-5">考点</a></li>
+  <li><a href="#答案逻辑-5" id="toc-答案逻辑-5" class="nav-link" data-scroll-target="#答案逻辑-5">答案逻辑</a></li>
+  <li><a href="#背诵关键词-20" id="toc-背诵关键词-20" class="nav-link" data-scroll-target="#背诵关键词-20">背诵关键词</a></li>
+  <li><a href="#简化背诵版-5" id="toc-简化背诵版-5" class="nav-link" data-scroll-target="#简化背诵版-5">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#什么是rfid技术rfid系统的基本组成部分有哪些rfid工作原理是什么" id="toc-什么是rfid技术rfid系统的基本组成部分有哪些rfid工作原理是什么" class="nav-link" data-scroll-target="#什么是rfid技术rfid系统的基本组成部分有哪些rfid工作原理是什么">7. 什么是RFID技术？RFID系统的基本组成部分有哪些？RFID工作原理是什么？</a>
+  <ul class="collapse">
+  <li><a href="#考点-6" id="toc-考点-6" class="nav-link" data-scroll-target="#考点-6">考点</a></li>
+  <li><a href="#答案逻辑-6" id="toc-答案逻辑-6" class="nav-link" data-scroll-target="#答案逻辑-6">答案逻辑</a></li>
+  <li><a href="#背诵关键词-21" id="toc-背诵关键词-21" class="nav-link" data-scroll-target="#背诵关键词-21">背诵关键词</a></li>
+  <li><a href="#简化背诵版-6" id="toc-简化背诵版-6" class="nav-link" data-scroll-target="#简化背诵版-6">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#什么是电子产品代码标签" id="toc-什么是电子产品代码标签" class="nav-link" data-scroll-target="#什么是电子产品代码标签">8. 什么是电子产品代码标签？</a>
+  <ul class="collapse">
+  <li><a href="#考点-7" id="toc-考点-7" class="nav-link" data-scroll-target="#考点-7">考点</a></li>
+  <li><a href="#答案逻辑-7" id="toc-答案逻辑-7" class="nav-link" data-scroll-target="#答案逻辑-7">答案逻辑</a></li>
+  <li><a href="#背诵关键词-22" id="toc-背诵关键词-22" class="nav-link" data-scroll-target="#背诵关键词-22">背诵关键词</a></li>
+  <li><a href="#简化背诵版-7" id="toc-简化背诵版-7" class="nav-link" data-scroll-target="#简化背诵版-7">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#rfid系统的工作频率有哪些" id="toc-rfid系统的工作频率有哪些" class="nav-link" data-scroll-target="#rfid系统的工作频率有哪些">9. RFID系统的工作频率有哪些？</a>
+  <ul class="collapse">
+  <li><a href="#考点-8" id="toc-考点-8" class="nav-link" data-scroll-target="#考点-8">考点</a></li>
+  <li><a href="#答案逻辑-8" id="toc-答案逻辑-8" class="nav-link" data-scroll-target="#答案逻辑-8">答案逻辑</a></li>
+  <li><a href="#背诵关键词-23" id="toc-背诵关键词-23" class="nav-link" data-scroll-target="#背诵关键词-23">背诵关键词</a></li>
+  <li><a href="#简化背诵版-8" id="toc-简化背诵版-8" class="nav-link" data-scroll-target="#简化背诵版-8">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#什么叫标签碰撞和读写器碰撞常见的标签碰撞和读写器碰撞有哪些" id="toc-什么叫标签碰撞和读写器碰撞常见的标签碰撞和读写器碰撞有哪些" class="nav-link" data-scroll-target="#什么叫标签碰撞和读写器碰撞常见的标签碰撞和读写器碰撞有哪些">10. 什么叫标签碰撞和读写器碰撞？常见的标签碰撞和读写器碰撞有哪些？</a>
+  <ul class="collapse">
+  <li><a href="#考点-9" id="toc-考点-9" class="nav-link" data-scroll-target="#考点-9">考点</a></li>
+  <li><a href="#答案逻辑-9" id="toc-答案逻辑-9" class="nav-link" data-scroll-target="#答案逻辑-9">答案逻辑</a></li>
+  <li><a href="#背诵关键词-24" id="toc-背诵关键词-24" class="nav-link" data-scroll-target="#背诵关键词-24">背诵关键词</a></li>
+  <li><a href="#简化背诵版-9" id="toc-简化背诵版-9" class="nav-link" data-scroll-target="#简化背诵版-9">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#未来rfid标签能否取代条码技术" id="toc-未来rfid标签能否取代条码技术" class="nav-link" data-scroll-target="#未来rfid标签能否取代条码技术">11. 未来RFID标签能否取代条码技术？</a>
+  <ul class="collapse">
+  <li><a href="#考点-10" id="toc-考点-10" class="nav-link" data-scroll-target="#考点-10">考点</a></li>
+  <li><a href="#答案逻辑-10" id="toc-答案逻辑-10" class="nav-link" data-scroll-target="#答案逻辑-10">答案逻辑</a></li>
+  <li><a href="#背诵关键词-25" id="toc-背诵关键词-25" class="nav-link" data-scroll-target="#背诵关键词-25">背诵关键词</a></li>
+  <li><a href="#简化背诵版-10" id="toc-简化背诵版-10" class="nav-link" data-scroll-target="#简化背诵版-10">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#全球卫星定位系统由哪几部分组成每一部分的功能是什么" id="toc-全球卫星定位系统由哪几部分组成每一部分的功能是什么" class="nav-link" data-scroll-target="#全球卫星定位系统由哪几部分组成每一部分的功能是什么">12. 全球卫星定位系统由哪几部分组成？每一部分的功能是什么？</a>
+  <ul class="collapse">
+  <li><a href="#考点-11" id="toc-考点-11" class="nav-link" data-scroll-target="#考点-11">考点</a></li>
+  <li><a href="#答案逻辑-11" id="toc-答案逻辑-11" class="nav-link" data-scroll-target="#答案逻辑-11">答案逻辑</a></li>
+  <li><a href="#背诵关键词-26" id="toc-背诵关键词-26" class="nav-link" data-scroll-target="#背诵关键词-26">背诵关键词</a></li>
+  <li><a href="#简化背诵版-11" id="toc-简化背诵版-11" class="nav-link" data-scroll-target="#简化背诵版-11">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#蜂窝定位技术与卫星定位技术的异同点有哪些" id="toc-蜂窝定位技术与卫星定位技术的异同点有哪些" class="nav-link" data-scroll-target="#蜂窝定位技术与卫星定位技术的异同点有哪些">13. 蜂窝定位技术与卫星定位技术的异同点有哪些？</a>
+  <ul class="collapse">
+  <li><a href="#考点-12" id="toc-考点-12" class="nav-link" data-scroll-target="#考点-12">考点</a></li>
+  <li><a href="#答案逻辑-12" id="toc-答案逻辑-12" class="nav-link" data-scroll-target="#答案逻辑-12">答案逻辑</a></li>
+  <li><a href="#背诵关键词-27" id="toc-背诵关键词-27" class="nav-link" data-scroll-target="#背诵关键词-27">背诵关键词</a></li>
+  <li><a href="#简化背诵版-12" id="toc-简化背诵版-12" class="nav-link" data-scroll-target="#简化背诵版-12">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#蜂窝定位技术的常用方法有几种试简述每一种方法的基本原理" id="toc-蜂窝定位技术的常用方法有几种试简述每一种方法的基本原理" class="nav-link" data-scroll-target="#蜂窝定位技术的常用方法有几种试简述每一种方法的基本原理">14. 蜂窝定位技术的常用方法有几种？试简述每一种方法的基本原理。</a>
+  <ul class="collapse">
+  <li><a href="#考点-13" id="toc-考点-13" class="nav-link" data-scroll-target="#考点-13">考点</a></li>
+  <li><a href="#答案逻辑-13" id="toc-答案逻辑-13" class="nav-link" data-scroll-target="#答案逻辑-13">答案逻辑</a></li>
+  <li><a href="#背诵关键词-28" id="toc-背诵关键词-28" class="nav-link" data-scroll-target="#背诵关键词-28">背诵关键词</a></li>
+  <li><a href="#简化背诵版-13" id="toc-简化背诵版-13" class="nav-link" data-scroll-target="#简化背诵版-13">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#简述wifi定位的两种常用方法及其工作原理" id="toc-简述wifi定位的两种常用方法及其工作原理" class="nav-link" data-scroll-target="#简述wifi定位的两种常用方法及其工作原理">15. 简述WiFi定位的两种常用方法及其工作原理。</a>
+  <ul class="collapse">
+  <li><a href="#考点-14" id="toc-考点-14" class="nav-link" data-scroll-target="#考点-14">考点</a></li>
+  <li><a href="#答案逻辑-14" id="toc-答案逻辑-14" class="nav-link" data-scroll-target="#答案逻辑-14">答案逻辑</a></li>
+  <li><a href="#背诵关键词-29" id="toc-背诵关键词-29" class="nav-link" data-scroll-target="#背诵关键词-29">背诵关键词</a></li>
+  <li><a href="#简化背诵版-14" id="toc-简化背诵版-14" class="nav-link" data-scroll-target="#简化背诵版-14">简化背诵版</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#三补充考点upc-a-与-ean-13-编码方法" id="toc-三补充考点upc-a-与-ean-13-编码方法" class="nav-link" data-scroll-target="#三补充考点upc-a-与-ean-13-编码方法">三、补充考点（UPC-A 与 EAN-13 编码方法）</a>
+  <ul class="collapse">
+  <li><a href="#补充1.-简述upc-a码的结构与编码方法" id="toc-补充1.-简述upc-a码的结构与编码方法" class="nav-link" data-scroll-target="#补充1.-简述upc-a码的结构与编码方法">补充1. 简述UPC-A码的结构与编码方法。</a>
+  <ul class="collapse">
+  <li><a href="#考点-15" id="toc-考点-15" class="nav-link" data-scroll-target="#考点-15">考点</a></li>
+  <li><a href="#答案逻辑-15" id="toc-答案逻辑-15" class="nav-link" data-scroll-target="#答案逻辑-15">答案逻辑</a></li>
+  <li><a href="#背诵关键词-30" id="toc-背诵关键词-30" class="nav-link" data-scroll-target="#背诵关键词-30">背诵关键词</a></li>
+  <li><a href="#简化背诵版-15" id="toc-简化背诵版-15" class="nav-link" data-scroll-target="#简化背诵版-15">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#补充2.-简述ean-13码的结构与编码方法并说明校验码的计算方式" id="toc-补充2.-简述ean-13码的结构与编码方法并说明校验码的计算方式" class="nav-link" data-scroll-target="#补充2.-简述ean-13码的结构与编码方法并说明校验码的计算方式">补充2. 简述EAN-13码的结构与编码方法，并说明校验码的计算方式。</a>
+  <ul class="collapse">
+  <li><a href="#考点-16" id="toc-考点-16" class="nav-link" data-scroll-target="#考点-16">考点</a></li>
+  <li><a href="#答案逻辑-16" id="toc-答案逻辑-16" class="nav-link" data-scroll-target="#答案逻辑-16">答案逻辑</a></li>
+  <li><a href="#背诵关键词-31" id="toc-背诵关键词-31" class="nav-link" data-scroll-target="#背诵关键词-31">背诵关键词</a></li>
+  <li><a href="#简化背诵版-16" id="toc-简化背诵版-16" class="nav-link" data-scroll-target="#简化背诵版-16">简化背诵版</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">第4章 标识与定位技术</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="一选择题" class="level1">
+<h1>一、选择题</h1>
+<section id="年欧洲共同体在12位upc-a码基础上开发出与upc码兼容的-码" class="level2">
+<h2 class="anchored" data-anchor-id="年欧洲共同体在12位upc-a码基础上开发出与upc码兼容的-码">1. 1977年，欧洲共同体在12位UPC-A码基础上，开发出与UPC码兼容的（ ）码：</h2>
+<p>A. 39码 B. EAN码 C. PDF417 D. CODE49</p>
+<p><strong>答案：B</strong></p>
+<section id="背诵关键词" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词">背诵关键词</h3>
+<p>欧洲共同体 + UPC-A基础 → EAN码</p>
+<hr>
+</section>
+</section>
+<section id="建立全球统一标识系统促进国际贸易的机构是" class="level2">
+<h2 class="anchored" data-anchor-id="建立全球统一标识系统促进国际贸易的机构是">2. 建立全球统一标识系统、促进国际贸易的机构是（ ）：</h2>
+<p>A. 国际物品编码协会 B. 中国条码技术与应用协会 C. 国际自动识别协会 D. 中国物品编码中心</p>
+<p><strong>答案：A</strong></p>
+<section id="背诵关键词-1" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-1">背诵关键词</h3>
+<p>全球统一标识 = 国际物品编码协会（GS1）</p>
+<hr>
+</section>
+</section>
+<section id="在中国大陆ean-13厂商识别代码由-位数字组成" class="level2">
+<h2 class="anchored" data-anchor-id="在中国大陆ean-13厂商识别代码由-位数字组成">3. 在中国大陆，EAN-13厂商识别代码由（ ）位数字组成：</h2>
+<p>A. 4-7 B. 7-9 C. 8-10 D. 9-11</p>
+<p><strong>答案：A</strong></p>
+<section id="背诵关键词-2" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-2">背诵关键词</h3>
+<p>EAN-13厂商识别代码 = 4-7位，由中国物品编码中心分配</p>
+<hr>
+</section>
+</section>
+<section id="编码方式属于模块组配编码法的码制是" class="level2">
+<h2 class="anchored" data-anchor-id="编码方式属于模块组配编码法的码制是">4. 编码方式属于模块组配编码法的码制是（ ）：</h2>
+<p>A. 39码 B. 25条码 C. 二维形码 D. ISBN</p>
+<p><strong>答案：D</strong></p>
+<section id="背诵关键词-3" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-3">背诵关键词</h3>
+<p>模块组配编码法 → ISBN</p>
+<hr>
+</section>
+</section>
+<section id="关于二维条形码以下说法正确的是" class="level2">
+<h2 class="anchored" data-anchor-id="关于二维条形码以下说法正确的是">5. 关于二维条形码，以下说法正确的是（ ）：</h2>
+<p>A. 二维条形码能够在横向和纵向两个方向同时表达信息 B. 二维条形码不存在病毒 C. 二维条形码局部损坏后不能阅读 D. 二维条形码只能表示字母和数字</p>
+<p><strong>答案：A</strong></p>
+<section id="背诵关键词-4" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-4">背诵关键词</h3>
+<p>二维码 = 横向+纵向同时表达信息；有纠错能力（局部损坏仍可读）</p>
+<hr>
+</section>
+</section>
+<section id="使用微信对商家提供的二维条形码进行扫码付款该扫描过程属于" class="level2">
+<h2 class="anchored" data-anchor-id="使用微信对商家提供的二维条形码进行扫码付款该扫描过程属于">6. 使用微信对商家提供的二维条形码进行扫码付款，该扫描过程属于（ ）：</h2>
+<p>A. 信息发布 B. 信息采集 C. 信息存储 D. 信息可视化</p>
+<p><strong>答案：B</strong></p>
+<section id="背诵关键词-5" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-5">背诵关键词</h3>
+<p>扫码付款 = 信息采集（读取二维码中的信息）</p>
+<hr>
+</section>
+</section>
+<section id="使用手机扫描qr二维条形码的原理是基于" class="level2">
+<h2 class="anchored" data-anchor-id="使用手机扫描qr二维条形码的原理是基于">7. 使用手机扫描QR二维条形码的原理是基于（ ）：</h2>
+<p>A. 红外感应器 B. 激光扫描器 C. 手机摄像头 D. 以上都不是</p>
+<p><strong>答案：C</strong></p>
+<section id="背诵关键词-6" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-6">背诵关键词</h3>
+<p>手机扫QR码 = 手机摄像头拍照识别</p>
+<hr>
+</section>
+</section>
+<section id="rfid系统中无源标签的能耗从何而来" class="level2">
+<h2 class="anchored" data-anchor-id="rfid系统中无源标签的能耗从何而来">8. RFID系统中，无源标签的能耗从何而来：</h2>
+<p>A. 光照 B. 磁场 C. 电池 D. 振动</p>
+<p><strong>答案：B</strong></p>
+<section id="背诵关键词-7" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-7">背诵关键词</h3>
+<p>无源标签 = 从读写器发出的磁场中获取能量（无需内置电池）</p>
+<hr>
+</section>
+</section>
+<section id="在rfid系统中一般采用-法来解决碰撞" class="level2">
+<h2 class="anchored" data-anchor-id="在rfid系统中一般采用-法来解决碰撞">9. 在RFID系统中，一般采用（ ）法来解决碰撞：</h2>
+<p>A. 空分多址 B. 频分多址 C. 码分多址 D. 时分多址</p>
+<p><strong>答案：D</strong></p>
+<section id="背诵关键词-8" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-8">背诵关键词</h3>
+<p>RFID防碰撞 = 时分多址（TDMA）</p>
+<hr>
+</section>
+</section>
+<section id="在铁路机车车号识别系统中安装在铁轨中间的是" class="level2">
+<h2 class="anchored" data-anchor-id="在铁路机车车号识别系统中安装在铁轨中间的是">10. 在铁路机车车号识别系统中，安装在铁轨中间的是（ ）：</h2>
+<p>A. 读写器天线 B. 读写器 C. 读写器和读写器天线 D. 电子标签</p>
+<p><strong>答案：C</strong></p>
+<section id="背诵关键词-9" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-9">背诵关键词</h3>
+<p>铁轨中间安装 = 读写器和读写器天线（地面设备）</p>
+<hr>
+</section>
+</section>
+<section id="在基本二进制算法中为了从n个标签中找出唯一一个标签需要进行多次请求其平均次数l为" class="level2">
+<h2 class="anchored" data-anchor-id="在基本二进制算法中为了从n个标签中找出唯一一个标签需要进行多次请求其平均次数l为">11. 在基本二进制算法中，为了从N个标签中找出唯一一个标签，需要进行多次请求，其平均次数L为（ ）：</h2>
+<p>A. log N B. log N+1 C. 2^N D. 2^N+1</p>
+<p><strong>答案：B</strong></p>
+<section id="背诵关键词-10" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-10">背诵关键词</h3>
+<p>基本二进制算法平均次数 = log N+1</p>
+<hr>
+</section>
+</section>
+<section id="在纯aloha算法中假设电子标签在t时刻向阅读器发送数据与阅读器通信时间为t0则碰撞时间为" class="level2">
+<h2 class="anchored" data-anchor-id="在纯aloha算法中假设电子标签在t时刻向阅读器发送数据与阅读器通信时间为t0则碰撞时间为">12. 在纯ALOHA算法中，假设电子标签在t时刻向阅读器发送数据，与阅读器通信时间为T0，则碰撞时间为（ ）：</h2>
+<p>A. 2T0 B. T0 C. t+T0 D. 0.5T0</p>
+<p><strong>答案：A</strong></p>
+<section id="背诵关键词-11" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-11">背诵关键词</h3>
+<p>纯ALOHA碰撞时间 = 2T0（前一个T0 + 后一个T0的重叠窗口）</p>
+<hr>
+</section>
+</section>
+<section id="是电子标签的一个重要组成部分主要负责存储标签内部信息还负责对标签接收和发送的信号做处理" class="level2">
+<h2 class="anchored" data-anchor-id="是电子标签的一个重要组成部分主要负责存储标签内部信息还负责对标签接收和发送的信号做处理">13. （ ）是电子标签的一个重要组成部分，主要负责存储标签内部信息，还负责对标签接收和发送的信号做处理：</h2>
+<p>A. 天线 B. 电子标签芯片 C. 射频接口 D. 读写模块</p>
+<p><strong>答案：B</strong></p>
+<section id="背诵关键词-12" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-12">背诵关键词</h3>
+<p>电子标签芯片 = 存储信息 + 处理信号</p>
+<hr>
+</section>
+</section>
+<section id="空间定位系统的设计方案中通常包括-部分地面监控部分和用户接收部分" class="level2">
+<h2 class="anchored" data-anchor-id="空间定位系统的设计方案中通常包括-部分地面监控部分和用户接收部分">14. 空间定位系统的设计方案中通常包括（ ）部分、地面监控部分和用户接收部分：</h2>
+<p>A. 移动基站 B. 空间卫星 C. 手机 D. 汽车导航系统</p>
+<p><strong>答案：B</strong></p>
+<section id="背诵关键词-13" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-13">背诵关键词</h3>
+<p>空间定位系统三部分 = 空间卫星 + 地面监控 + 用户接收</p>
+<hr>
+</section>
+</section>
+<section id="移动终端实施空间定位最少需要接收-导航卫星的信号" class="level2">
+<h2 class="anchored" data-anchor-id="移动终端实施空间定位最少需要接收-导航卫星的信号">15. 移动终端实施空间定位最少需要接收（ ）导航卫星的信号：</h2>
+<p>A. 两颗 B. 三颗 C. 四颗 D. 五颗</p>
+<p><strong>答案：C</strong></p>
+<section id="背诵关键词-14" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-14">背诵关键词</h3>
+<p>GPS定位最少 = 4颗卫星（三维定位需3颗，加1颗校准时间误差）</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="二简答题" class="level1">
+<h1>二、简答题</h1>
+<section id="简述一维条码的分类以及编码方式" class="level2">
+<h2 class="anchored" data-anchor-id="简述一维条码的分类以及编码方式">1. 简述一维条码的分类以及编码方式。</h2>
+<section id="考点" class="level3">
+<h3 class="anchored" data-anchor-id="考点">考点</h3>
+<p>这题考的是<strong>一维条码的主要类型</strong>。</p>
+</section>
+<section id="答案逻辑" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑">答案逻辑</h3>
+<p>世界上常用的一维条形码有：EAN条形码、UPC条形码、25条形码、交叉25条形码、库德巴条形码、Code 39条形码和Code 128条形码等。</p>
+</section>
+<section id="背诵关键词-15" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-15">背诵关键词</h3>
+<p><strong>EAN、UPC、25码、交叉25码、库德巴、Code 39、Code 128</strong></p>
+</section>
+<section id="简化背诵版" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版">简化背诵版</h3>
+<p>世界上常用的一维条形码有EAN条形码、UPC条形码、25条形码、交叉25条形码、库德巴条形码、Code 39条形码和Code 128条形码等。</p>
+<hr>
+</section>
+</section>
+<section id="简述upc与ean码的应用" class="level2">
+<h2 class="anchored" data-anchor-id="简述upc与ean码的应用">2. 简述UPC与EAN码的应用。</h2>
+<section id="考点-1" class="level3">
+<h3 class="anchored" data-anchor-id="考点-1">考点</h3>
+<p>这题考的是<strong>UPC和EAN码的应用场景</strong>。</p>
+</section>
+<section id="答案逻辑-1" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-1">答案逻辑</h3>
+<p>主要应用：零售业、图书馆、仓储管理与物流跟踪、质量跟踪管理等。</p>
+</section>
+<section id="背诵关键词-16" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-16">背诵关键词</h3>
+<p><strong>零售 — 图书馆 — 仓储/物流 — 质量跟踪</strong></p>
+</section>
+<section id="简化背诵版-1" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-1">简化背诵版</h3>
+<p>UPC与EAN码广泛应用于零售业、图书馆、仓储管理与物流跟踪、质量跟踪管理等领域。</p>
+<hr>
+</section>
+</section>
+<section id="upc和ean的共同符号特征有哪些" class="level2">
+<h2 class="anchored" data-anchor-id="upc和ean的共同符号特征有哪些">3. UPC和EAN的共同符号特征有哪些？</h2>
+<section id="考点-2" class="level3">
+<h3 class="anchored" data-anchor-id="考点-2">考点</h3>
+<p>这题考的是<strong>UPC和EAN两种条码的基本特征对比</strong>。</p>
+</section>
+<section id="答案逻辑-2" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-2">答案逻辑</h3>
+<p>UPC码：美国统一代码委员会制定，主要用于美国和加拿大，长度固定、连续性条码，仅表示数字0~9，共有A、B、C、D、E五种版本。</p>
+<p>EAN码：国际物品编码协会制定，通用于全世界，有标准版EAN-13（13位数字）和缩短版EAN-8（8位数字）两种。</p>
+<p>共同特征：两者都是长度固定的数字条码，结构相似，EAN码是在UPC-A基础上扩展而来，互相兼容。</p>
+</section>
+<section id="背诵关键词-17" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-17">背诵关键词</h3>
+<p><strong>UPC（美国/加拿大/数字/五版本）— EAN（全球/EAN-13/EAN-8）— 两者长度固定、可兼容</strong></p>
+</section>
+<section id="简化背诵版-2" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-2">简化背诵版</h3>
+<p>UPC码是美国统一代码委员会制定的商品条码，仅表示数字0<sub>9，共有A</sub>E五种版本；EAN码是国际物品编码协会制定的全球通用条码，分EAN-13（13位）和EAN-8（8位）两种。两者均为长度固定的连续数字条码，且相互兼容。</p>
+<hr>
+</section>
+</section>
+<section id="假设编码系统字符为0厂商识别代码为012320商品项目代码为0007试将其表示成upc-e形式" class="level2">
+<h2 class="anchored" data-anchor-id="假设编码系统字符为0厂商识别代码为012320商品项目代码为0007试将其表示成upc-e形式">4. 假设编码系统字符为”0”，厂商识别代码为012320，商品项目代码为0007，试将其表示成UPC-E形式。</h2>
+<section id="考点-3" class="level3">
+<h3 class="anchored" data-anchor-id="考点-3">考点</h3>
+<p>这题考的是<strong>UPC-E压缩编码规则</strong>。</p>
+</section>
+<section id="答案逻辑-3" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-3">答案逻辑</h3>
+<p>在特定条件下，12位的UPC-A条码可以被表示为一种缩短形式的条码符号，即UPC-E条码。</p>
+<p>UPC-A原码：0 + 012320 + 0007 + （校验位）</p>
+<p>压缩规则：厂商识别代码末尾有若干”0”，商品项目代码也以特定形式填充，合并压缩为6位有效数字。</p>
+<p>结果：压缩后得到UPC-E条码 <strong>00123270</strong>（含系统字符0和校验码3）。</p>
+</section>
+<section id="背诵关键词-18" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-18">背诵关键词</h3>
+<p><strong>UPC-E = UPC-A的压缩缩短形式 — 条件：厂商代码末含0 — 压缩为6位有效数字</strong></p>
+</section>
+<section id="简化背诵版-3" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-3">简化背诵版</h3>
+<p>UPC-E是UPC-A的缩短版，在特定条件下12位UPC-A可压缩为UPC-E形式。压缩后去掉了厂商识别代码末尾的”0”和商品项目代码前面的”0”，得到6位有效数字构成的短条码。</p>
+<hr>
+</section>
+</section>
+<section id="行排式二维条码与矩阵式二维条码的编码原理有何不同" class="level2">
+<h2 class="anchored" data-anchor-id="行排式二维条码与矩阵式二维条码的编码原理有何不同">5. 行排式二维条码与矩阵式二维条码的编码原理有何不同？</h2>
+<section id="考点-4" class="level3">
+<h3 class="anchored" data-anchor-id="考点-4">考点</h3>
+<p>这题考的是<strong>两种二维码的结构原理对比</strong>。</p>
+</section>
+<section id="答案逻辑-4" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-4">答案逻辑</h3>
+<p>行排式（堆叠式）：形态上由多行短截的一维条码堆叠而成，本质上仍是一维码的延伸。</p>
+<p>矩阵式：以矩阵形式组成，在矩阵相应元素位置上用”点”表示二进制”1”，用”空”表示二进制”0”，“点”和”空”的排列组成代码。</p>
+</section>
+<section id="背诵关键词-19" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-19">背诵关键词</h3>
+<p><strong>行排式 = 多行一维码堆叠；矩阵式 = 点阵（点=1，空=0）</strong></p>
+</section>
+<section id="简化背诵版-4" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-4">简化背诵版</h3>
+<p>行排式二维条码是由多行短截的一维条码堆叠而成；矩阵式二维条码以矩阵形式排列，用”点”表示二进制”1”，用”空”表示二进制”0”，点和空的排列组成代码。</p>
+<hr>
+</section>
+</section>
+<section id="试对数字012345678901234516个数字字符进行编码生成qr码" class="level2">
+<h2 class="anchored" data-anchor-id="试对数字012345678901234516个数字字符进行编码生成qr码">6. 试对数字0123456789012345（16个数字字符）进行编码，生成QR码。</h2>
+<section id="考点-5" class="level3">
+<h3 class="anchored" data-anchor-id="考点-5">考点</h3>
+<p>这题考的是<strong>QR码编码流程</strong>。</p>
+</section>
+<section id="答案逻辑-5" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-5">答案逻辑</h3>
+<p>QR码编码过程主要包括：数据分析、数据编码、纠错编码、构造矩阵、掩模和格式及版本信息配置等。</p>
+<p>步骤简述： 1. 进行数字分组，每3位一组，即”012 376 54”（此处以题目数据为例）。 2. 将每组3位数字依次转换成10位二进制，例如012转换为0000001100。 3. 将字符个数转成二进制。 4. 在二进制序列前加入模式指示符0001，生成最终编码序列。</p>
+</section>
+<section id="背诵关键词-20" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-20">背诵关键词</h3>
+<p><strong>QR编码流程：数据分析→数据编码（每3位→10位二进制）→纠错→构造矩阵→掩模→格式配置</strong></p>
+</section>
+<section id="简化背诵版-5" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-5">简化背诵版</h3>
+<p>QR码的编码过程包括数据分析、数据编码、纠错编码、构造矩阵、掩模和版本信息配置等步骤。数字模式下每3位数字转换为10位二进制，前加模式指示符0001，最终生成QR码矩阵。</p>
+<hr>
+</section>
+</section>
+<section id="什么是rfid技术rfid系统的基本组成部分有哪些rfid工作原理是什么" class="level2">
+<h2 class="anchored" data-anchor-id="什么是rfid技术rfid系统的基本组成部分有哪些rfid工作原理是什么">7. 什么是RFID技术？RFID系统的基本组成部分有哪些？RFID工作原理是什么？</h2>
+<section id="考点-6" class="level3">
+<h3 class="anchored" data-anchor-id="考点-6">考点</h3>
+<p>这题考的是<strong>RFID定义 + 三大组成 + 工作原理</strong>。</p>
+</section>
+<section id="答案逻辑-6" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-6">答案逻辑</h3>
+<p>定义：RFID（射频识别，Radio Frequency Identification）是一种非接触式自动识别技术，通过射频信号自动识别目标对象并获取相关数据，无须人工干预。</p>
+<p>三大组成：射频标签、识读器、计算机网络。</p>
+<p>工作原理：识读器在区域内发射能量形成电磁场，射频标签经过时检测到信号后发送存储数据，识读器接收并解码校验数据，达到识别目的。</p>
+</section>
+<section id="背诵关键词-21" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-21">背诵关键词</h3>
+<p><strong>RFID = 非接触式自动识别 — 射频标签 + 识读器 + 计算机网络 — 电磁场触发→标签发数据→识读器解码</strong></p>
+</section>
+<section id="简化背诵版-6" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-6">简化背诵版</h3>
+<p>RFID（射频识别）是一种非接触式的自动识别技术，通过射频信号识别目标并获取数据，无需人工干预。RFID系统由射频标签、识读器和计算机网络三部分组成。识读器发射能量形成电磁场，标签进入后发送存储数据，识读器接收数据并解码校验，完成识别。</p>
+<hr>
+</section>
+</section>
+<section id="什么是电子产品代码标签" class="level2">
+<h2 class="anchored" data-anchor-id="什么是电子产品代码标签">8. 什么是电子产品代码标签？</h2>
+<section id="考点-7" class="level3">
+<h3 class="anchored" data-anchor-id="考点-7">考点</h3>
+<p>这题考的是<strong>EPC（电子产品代码）的定义和结构</strong>。</p>
+</section>
+<section id="答案逻辑-7" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-7">答案逻辑</h3>
+<p>EPC是与全球标准代码条形码相对应的射频技术代码。</p>
+<p>由一系列数字组成，能辨别具体对象的：生产者、产品、定义、序列号。</p>
+</section>
+<section id="背诵关键词-22" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-22">背诵关键词</h3>
+<p><strong>EPC = 射频技术代码 — 数字组成 — 识别生产者/产品/定义/序列号</strong></p>
+</section>
+<section id="简化背诵版-7" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-7">简化背诵版</h3>
+<p>电子产品代码（EPC）是与全球标准条形码相对应的射频技术代码，由一系列数字组成，能够辨别具体对象的生产者、产品、定义和序列号。</p>
+<hr>
+</section>
+</section>
+<section id="rfid系统的工作频率有哪些" class="level2">
+<h2 class="anchored" data-anchor-id="rfid系统的工作频率有哪些">9. RFID系统的工作频率有哪些？</h2>
+<section id="考点-8" class="level3">
+<h3 class="anchored" data-anchor-id="考点-8">考点</h3>
+<p>这题考的是<strong>四个频段及典型频率和应用场景</strong>。</p>
+</section>
+<section id="答案逻辑-8" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-8">答案逻辑</h3>
+<p>四个频段： - 低频（LF）：30~300kHz，常见125kHz、134.2kHz，用于短距离低成本，如门禁、动物监管、货物跟踪。 - 高频（HF）：3~30MHz，常见13.56MHz，用于门禁控制和大量数据传送。 - 超高频（UHF）：300MHz~3GHz，常见915MHz，用于需要较长读写距离和较高速度的场合，如火车监控、高速公路收费。 - 微波：2.45GHz~5.8GHz。</p>
+</section>
+<section id="背诵关键词-23" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-23">背诵关键词</h3>
+<p><strong>低频（125kHz/门禁/动物）— 高频（13.56MHz/大数据）— 超高频（915MHz/火车/收费）— 微波（2.45G）</strong></p>
+</section>
+<section id="简化背诵版-8" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-8">简化背诵版</h3>
+<p>RFID工作频率分四个频段：低频30<sub>300kHz（常见125kHz，用于门禁、动物监管）；高频3</sub>30MHz（常见13.56MHz，用于门禁和大数据传送）；超高频300MHz<sub>3GHz（常见915MHz，用于火车监控、高速公路收费）；微波频段2.45GHz</sub>5.8GHz。</p>
+<hr>
+</section>
+</section>
+<section id="什么叫标签碰撞和读写器碰撞常见的标签碰撞和读写器碰撞有哪些" class="level2">
+<h2 class="anchored" data-anchor-id="什么叫标签碰撞和读写器碰撞常见的标签碰撞和读写器碰撞有哪些">10. 什么叫标签碰撞和读写器碰撞？常见的标签碰撞和读写器碰撞有哪些？</h2>
+<section id="考点-9" class="level3">
+<h3 class="anchored" data-anchor-id="考点-9">考点</h3>
+<p>这题考的是<strong>两种碰撞类型定义及区别</strong>。</p>
+</section>
+<section id="答案逻辑-9" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-9">答案逻辑</h3>
+<p>碰撞：RFID系统中多个读写器或多个标签之间的相互干扰。</p>
+<p>读写器碰撞：多个阅读器同时与一个标签通信，标签无法区分信号，发生碰撞。（较易解决，因读写器之间可相互通信）</p>
+<p>标签碰撞：多个标签同时响应阅读器命令发送信息，信号互相碰撞，阅读器无法识别。（RFID系统中主要解决的碰撞问题）</p>
+</section>
+<section id="背诵关键词-24" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-24">背诵关键词</h3>
+<p><strong>读写器碰撞 = 多读写器→单标签（易解决）；标签碰撞 = 多标签→单读写器（主要问题）</strong></p>
+</section>
+<section id="简化背诵版-9" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-9">简化背诵版</h3>
+<p>RFID碰撞指多个读写器或标签之间的相互干扰。读写器碰撞是多个读写器同时与一个标签通信导致的干扰，由于读写器间可相互通信，较易解决；标签碰撞是多个标签同时响应读写器命令导致信号冲突，是RFID系统中需要重点解决的碰撞类型。</p>
+<hr>
+</section>
+</section>
+<section id="未来rfid标签能否取代条码技术" class="level2">
+<h2 class="anchored" data-anchor-id="未来rfid标签能否取代条码技术">11. 未来RFID标签能否取代条码技术？</h2>
+<section id="考点-10" class="level3">
+<h3 class="anchored" data-anchor-id="考点-10">考点</h3>
+<p>这题考的是<strong>RFID与条码技术的关系判断</strong>。</p>
+</section>
+<section id="答案逻辑-10" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-10">答案逻辑</h3>
+<p>结论：不会取代。</p>
+<p>原因：RFID和条码技术各有其应用场景，两者互补而非替代关系。</p>
+</section>
+<section id="背诵关键词-25" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-25">背诵关键词</h3>
+<p><strong>RFID ≠ 取代条码 — 各有应用场景 — 互补关系</strong></p>
+</section>
+<section id="简化背诵版-10" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-10">简化背诵版</h3>
+<p>RFID和条码技术各有其应用场景，未来RFID不会代替条码技术，两者将长期共存、互补应用。</p>
+<hr>
+</section>
+</section>
+<section id="全球卫星定位系统由哪几部分组成每一部分的功能是什么" class="level2">
+<h2 class="anchored" data-anchor-id="全球卫星定位系统由哪几部分组成每一部分的功能是什么">12. 全球卫星定位系统由哪几部分组成？每一部分的功能是什么？</h2>
+<section id="考点-11" class="level3">
+<h3 class="anchored" data-anchor-id="考点-11">考点</h3>
+<p>这题考的是<strong>GPS三大组成部分及各自功能</strong>。</p>
+</section>
+<section id="答案逻辑-11" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-11">答案逻辑</h3>
+<p>三部分： - 空间部分：GPS星座，由多颗导航卫星组成，负责发射定位信号。 - 地面控制部分：地面监控系统，负责监控卫星运行状态和修正卫星参数。 - 用户设备部分：GPS信号接收机，负责接收卫星信号并计算位置。</p>
+</section>
+<section id="背诵关键词-26" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-26">背诵关键词</h3>
+<p><strong>GPS三部分：空间（卫星）+ 地面（监控）+ 用户（接收机）</strong></p>
+</section>
+<section id="简化背诵版-11" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-11">简化背诵版</h3>
+<p>全球卫星定位系统由三部分组成：空间部分（GPS星座）负责发射定位信号；地面控制部分（地面监控系统）负责监控和修正卫星参数；用户设备部分（GPS信号接收机）负责接收信号并解算出用户位置。</p>
+<hr>
+</section>
+</section>
+<section id="蜂窝定位技术与卫星定位技术的异同点有哪些" class="level2">
+<h2 class="anchored" data-anchor-id="蜂窝定位技术与卫星定位技术的异同点有哪些">13. 蜂窝定位技术与卫星定位技术的异同点有哪些？</h2>
+<section id="考点-12" class="level3">
+<h3 class="anchored" data-anchor-id="考点-12">考点</h3>
+<p>这题考的是<strong>基站定位 vs 卫星定位的比较</strong>。</p>
+</section>
+<section id="答案逻辑-12" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-12">答案逻辑</h3>
+<p>蜂窝定位原理：移动电话测量不同基站下行导频信号的TOA（到达时刻）或TDOA（到达时间差），结合基站坐标，用三角公式估计算法计算手机位置。</p>
+<p>相同点：两者都利用时间差原理进行定位计算。</p>
+<p>不同点：卫星定位利用卫星信号，蜂窝定位利用基站信号。</p>
+</section>
+<section id="背诵关键词-27" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-27">背诵关键词</h3>
+<p><strong>同：均用时间差原理；异：卫星定位用卫星，蜂窝定位用基站</strong></p>
+</section>
+<section id="简化背诵版-12" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-12">简化背诵版</h3>
+<p>蜂窝定位通过手机测量不同基站信号的TOA或TDOA，结合基站坐标用三角公式估算位置。与卫星定位相同的是两者均基于时间差原理；不同之处在于卫星定位依靠卫星信号，蜂窝定位依靠地面基站信号。</p>
+<hr>
+</section>
+</section>
+<section id="蜂窝定位技术的常用方法有几种试简述每一种方法的基本原理" class="level2">
+<h2 class="anchored" data-anchor-id="蜂窝定位技术的常用方法有几种试简述每一种方法的基本原理">14. 蜂窝定位技术的常用方法有几种？试简述每一种方法的基本原理。</h2>
+<section id="考点-13" class="level3">
+<h3 class="anchored" data-anchor-id="考点-13">考点</h3>
+<p>这题考的是<strong>四种蜂窝定位方法</strong>。</p>
+</section>
+<section id="答案逻辑-13" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-13">答案逻辑</h3>
+<p>四种方法：</p>
+<p>（1）COO（Cell of Origin，蜂窝小区）定位：单基站定位，通过手机当前连接的蜂窝基站位置进行定位，精度较低。</p>
+<p>（2）TOA（Time of Arrival，到达时间）定位：三基站定位，以电波传播时间为基础，利用手机与三个基站间的电波传播时延计算位置。</p>
+<p>（3）TDOA（Time Difference of Arrival，到达时差）定位：三基站定位，利用手机收到不同基站信号的时差来计算位置，与TOA类似。</p>
+<p>（4）AOA（Angle of Arrival，到达角度）定位：两基站定位，根据信号入射角度进行定位，通过手机与两基站的夹角，两条射线的交点即为手机位置。</p>
+</section>
+<section id="背诵关键词-28" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-28">背诵关键词</h3>
+<p><strong>COO（单基站/小区）— TOA（三基站/传播时间）— TDOA（三基站/时差）— AOA（两基站/入射角）</strong></p>
+</section>
+<section id="简化背诵版-13" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-13">简化背诵版</h3>
+<p>蜂窝定位有四种方法：COO是单基站定位，依赖当前连接基站位置，精度低；TOA是三基站定位，利用电波传播时延计算位置；TDOA也是三基站定位，利用接收不同基站信号的时差计算位置；AOA是两基站定位，利用信号入射角度，两条射线交点即为手机位置。</p>
+<hr>
+</section>
+</section>
+<section id="简述wifi定位的两种常用方法及其工作原理" class="level2">
+<h2 class="anchored" data-anchor-id="简述wifi定位的两种常用方法及其工作原理">15. 简述WiFi定位的两种常用方法及其工作原理。</h2>
+<section id="考点-14" class="level3">
+<h3 class="anchored" data-anchor-id="考点-14">考点</h3>
+<p>这题考的是<strong>三角定位法和指纹定位法的原理对比</strong>。</p>
+</section>
+<section id="答案逻辑-14" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-14">答案逻辑</h3>
+<p>两种方法：</p>
+<p>三角定位法：通过测量设备与三个或更多WiFi热点之间的信号强度，利用三角测量原理计算设备位置。需要至少三个已知位置的热点，设备越靠近热点信号越强。</p>
+<p>指纹定位法：预先收集大量WiFi热点的信号强度数据，形成”指纹”数据库。定位时设备测量周围热点信号强度，与数据库匹配确定位置。准确性较高，但需要大量数据采集和处理。</p>
+</section>
+<section id="背诵关键词-29" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-29">背诵关键词</h3>
+<p><strong>三角定位 = 3个热点信号强度→三角测量；指纹定位 = 预建信号数据库→实时匹配（精度高但需采集量大）</strong></p>
+</section>
+<section id="简化背诵版-14" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-14">简化背诵版</h3>
+<p>WiFi定位有两种常用方法。三角定位法：测量设备与至少三个WiFi热点的信号强度，利用三角测量原理计算位置，方法简单但需已知热点位置。指纹定位法：预先采集大量热点信号强度构建指纹数据库，定位时将实时信号与数据库匹配，准确性更高但前期数据采集量大。</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="三补充考点upc-a-与-ean-13-编码方法" class="level1">
+<h1>三、补充考点（UPC-A 与 EAN-13 编码方法）</h1>
+<section id="补充1.-简述upc-a码的结构与编码方法" class="level2">
+<h2 class="anchored" data-anchor-id="补充1.-简述upc-a码的结构与编码方法">补充1. 简述UPC-A码的结构与编码方法。</h2>
+<section id="考点-15" class="level3">
+<h3 class="anchored" data-anchor-id="考点-15">考点</h3>
+<p>这题考的是<strong>UPC-A码的12位数字结构、左右资料码编码规则（7模块逻辑值）</strong>。</p>
+</section>
+<section id="答案逻辑-15" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-15">答案逻辑</h3>
+<p><strong>UPC码简介：</strong> UPC码（Universal Product Code，通用商品条码）是最早大规模应用的条码，长度固定、连续性，仅表示数字0~9，又称万用条码，主要在美国和加拿大使用。</p>
+<p><strong>UPC-A结构（12位数字）：</strong></p>
+<p>格式：<code>SXXXXX XXXXXC</code>（S=系统码/旗码，X=资料码，C=检查码，共12位）</p>
+<ul>
+<li>系统码（旗码）：1位，标识商品类别</li>
+<li>厂商代码：5位</li>
+<li>产品代码：5位</li>
+<li>检查码：1位</li>
+</ul>
+<p><strong>条码物理结构（从左至右，共113个模块）：</strong> - 左侧空白区：≥11个模块 - 起始符：3个模块 - 左侧数据符：42个模块（6位数字，含旗码+厂商代码） - 中间分隔符：5个模块 - 右侧数据符：35个模块（5位数字，产品代码） - 校验符：7个模块（1位检查码） - 终止符：3个模块 - 右侧空白区：≥7个模块</p>
+<p><strong>编码规则：</strong> 每个字符由<strong>7个模块</strong>的二进制逻辑值表示（0=空白，1=线条）。左侧数据符用<strong>奇排列</strong>编码，右侧数据符用<strong>偶排列</strong>编码，两者互为反码。</p>
+<p><strong>UPC-A左资料码（奇）与右资料码（偶）逻辑值对照表：</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>数字</th>
+<th>左资料码（奇）逻辑值</th>
+<th>右资料码（偶）逻辑值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0001101</td>
+<td>1110010</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0011001</td>
+<td>1100110</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>0010011</td>
+<td>1101100</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>0111101</td>
+<td>1000010</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>0100011</td>
+<td>1011100</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0110001</td>
+<td>1001110</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>0101111</td>
+<td>1010000</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>0111011</td>
+<td>1000100</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>0110111</td>
+<td>1001000</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>0001011</td>
+<td>1110100</td>
+</tr>
+</tbody>
+</table>
+<p>注：右资料码逻辑值 = 左资料码逻辑值取反。</p>
+</section>
+<section id="背诵关键词-30" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-30">背诵关键词</h3>
+<p><strong>UPC-A = 12位（旗码1+厂商5+产品5+校验1）— 每字符7模块 — 左奇/右偶互为反码 — 共113模块</strong></p>
+</section>
+<section id="简化背诵版-15" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-15">简化背诵版</h3>
+<p>UPC-A码共12位（系统码1+厂商5+产品5+检查码1），格式SXXXXXXXXXXC。每个字符由7个模块的二进制逻辑值表示，0=空白，1=线条。左侧数据符用奇排列编码，右侧数据符用偶排列编码，两者互为反码。条码从左至右共113个模块，依次包含左侧空白区、起始符、左侧数据符、中间分隔符、右侧数据符、校验符、终止符和右侧空白区。</p>
+<hr>
+</section>
+</section>
+<section id="补充2.-简述ean-13码的结构与编码方法并说明校验码的计算方式" class="level2">
+<h2 class="anchored" data-anchor-id="补充2.-简述ean-13码的结构与编码方法并说明校验码的计算方式">补充2. 简述EAN-13码的结构与编码方法，并说明校验码的计算方式。</h2>
+<section id="考点-16" class="level3">
+<h3 class="anchored" data-anchor-id="考点-16">考点</h3>
+<p>这题考的是<strong>EAN-13的13位结构、A/B/C三子集编码规则、导入值决定左侧码编码方式、校验码计算步骤</strong>。</p>
+</section>
+<section id="答案逻辑-16" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-16">答案逻辑</h3>
+<p><strong>EAN码简介：</strong> EAN（European Article Number，欧洲物品条码）是国际统一商品代码，每个数字字符有三种编码形式：A子集（左侧奇排列）、B子集（左侧偶排列）、C子集（右侧偶排列），共30种编码图案。</p>
+<p><strong>EAN-13结构（13位数字）：</strong> - 前缀码（国家代码）：2<sub>3位，由EAN统一分配（中国为690</sub>695） - 厂商识别代码：4~6位，由中国物品编码中心分配 - 商品项目代码：3~5位，由厂商编制 - 检查码：1位</p>
+<p>我国EAN-13三种结构：前缀690/691→结构一（厂商7位+商品5位）；692/693→结构二（厂商8位+商品4位）；其余→结构三（厂商9位+商品3位）。</p>
+<p><strong>EAN码字符集（A/B/C三子集，每字符7位，0=空白，1=线条）：</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>数字</th>
+<th>A子集（左侧奇排列）</th>
+<th>B子集（左侧偶排列）</th>
+<th>C子集（右侧偶排列）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0001101</td>
+<td>0100111</td>
+<td>1110010</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0011001</td>
+<td>0110011</td>
+<td>1100110</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>0010011</td>
+<td>0011011</td>
+<td>1101100</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>0111101</td>
+<td>0100001</td>
+<td>1000010</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>0100011</td>
+<td>0011101</td>
+<td>1011100</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0110001</td>
+<td>0111001</td>
+<td>1001110</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>0101111</td>
+<td>0000101</td>
+<td>1010000</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>0111011</td>
+<td>0010001</td>
+<td>1000100</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>0110111</td>
+<td>0001001</td>
+<td>1001000</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>0001011</td>
+<td>0010111</td>
+<td>1110100</td>
+</tr>
+</tbody>
+</table>
+<p><strong>左侧码编码方式（由第13位导入值决定6位左侧码的A/B组合）：</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>导入值</th>
+<th>编码方式</th>
+<th>导入值</th>
+<th>编码方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>AAAAAA</td>
+<td>6</td>
+<td>ABBBAA</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>AABABB</td>
+<td>7</td>
+<td>ABABAB</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>AABBAB</td>
+<td>8</td>
+<td>ABABBA</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>ABAABB</td>
+<td>9</td>
+<td>ABBABA</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>ABBAAB</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>右侧码（5位数字）统一使用<strong>C子集</strong>编码。</p>
+<p><strong>校验码计算方法：</strong></p>
+<p>对编号X13 X12 X11 … X2（X1为校验码）： 1. 偶数位（X12, X10, X8, X6, X4, X2）数字之和 × 3 2. 加上奇数位（X13, X11, X9, X7, X5, X3）数字之和 3. 得到总和 c 4. <strong>校验码 = 10 − c 的个位数</strong>（个位为0时校验码为0）</p>
+<p><strong>示例：</strong> 编码234235654652的校验码： - 偶数位（12,10,8,6,4,2位）：3+2+5+5+6+2 = 23 - 奇数位（13,11,9,7,5,3位）：2+4+3+5+4+5 = 23 - c = 23×3 + 23 = 92 - 校验码 = 10 − 2 = <strong>8</strong></p>
+</section>
+<section id="背诵关键词-31" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-31">背诵关键词</h3>
+<p><strong>EAN-13 = 13位（前缀2<sub>3+厂商4</sub>6+商品3~5+校验1）— A/B/C三子集 — 导入值决定左侧A/B组合/右侧统一C — 校验码=10−(偶数位×3+奇数位)个位</strong></p>
+</section>
+<section id="简化背诵版-16" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-16">简化背诵版</h3>
+<p>EAN-13码共13位，包含前缀码（国家，2<sub>3位）、厂商识别码（4</sub>6位）、商品项目码（3<sub>5位）和检查码（1位），中国前缀为690</sub>695。每个数字有A、B、C三种7位编码：左侧6位根据第13位导入值选择A/B子集组合，右侧5位统一用C子集。校验码计算：将X2~X12中偶数位置数字之和×3，加上奇数位置数字之和，得总和c，校验码=10−c个位数。</p>
+<hr>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch3_传感与检测技术.html" class="pagination-link" aria-label="第3章 传感与检测技术">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">第3章 传感与检测技术</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch5_物联网通信技术.html" class="pagination-link" aria-label="第5章 物联网通信技术">
+        <span class="nav-page-text"><span class="chapter-title">第5章 物联网通信技术</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

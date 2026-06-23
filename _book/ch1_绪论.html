@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第1章 绪论 – 物联网系统习题题库</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch2_物联网体系结构.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1_绪论.html"><span class="chapter-title">第1章 绪论</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">物联网系统习题题库</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/hugswangyu/iot-exam-prep" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1_绪论.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">第1章 绪论</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2_物联网体系结构.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第2章 物联网体系结构</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3_传感与检测技术.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第3章 传感与检测技术</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4_标识与定位技术.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第4章 标识与定位技术</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5_物联网通信技术.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第5章 物联网通信技术</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6_物联网数据处理.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">第6章 物联网数据处理</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#一选择题" id="toc-一选择题" class="nav-link active" data-scroll-target="#一选择题">一、选择题</a></li>
+  <li><a href="#二简答题" id="toc-二简答题" class="nav-link" data-scroll-target="#二简答题">二、简答题</a>
+  <ul class="collapse">
+  <li><a href="#什么是物联网物联网中的物主要指什么" id="toc-什么是物联网物联网中的物主要指什么" class="nav-link" data-scroll-target="#什么是物联网物联网中的物主要指什么">1. 什么是物联网？物联网中的“物”主要指什么？</a>
+  <ul class="collapse">
+  <li><a href="#考点" id="toc-考点" class="nav-link" data-scroll-target="#考点">考点</a></li>
+  <li><a href="#答案逻辑" id="toc-答案逻辑" class="nav-link" data-scroll-target="#答案逻辑">答案逻辑</a></li>
+  <li><a href="#背诵关键词" id="toc-背诵关键词" class="nav-link" data-scroll-target="#背诵关键词">背诵关键词</a></li>
+  <li><a href="#简化背诵版" id="toc-简化背诵版" class="nav-link" data-scroll-target="#简化背诵版">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#简述物联网的主要特征和每个特征的具体含义" id="toc-简述物联网的主要特征和每个特征的具体含义" class="nav-link" data-scroll-target="#简述物联网的主要特征和每个特征的具体含义">2. 简述物联网的主要特征和每个特征的具体含义。</a>
+  <ul class="collapse">
+  <li><a href="#考点-1" id="toc-考点-1" class="nav-link" data-scroll-target="#考点-1">考点</a></li>
+  <li><a href="#答案逻辑-1" id="toc-答案逻辑-1" class="nav-link" data-scroll-target="#答案逻辑-1">答案逻辑</a></li>
+  <li><a href="#背诵关键词-1" id="toc-背诵关键词-1" class="nav-link" data-scroll-target="#背诵关键词-1">背诵关键词</a></li>
+  <li><a href="#简化背诵版-1" id="toc-简化背诵版-1" class="nav-link" data-scroll-target="#简化背诵版-1">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#什么是rfid什么是epc简述epc和rfid的关系" id="toc-什么是rfid什么是epc简述epc和rfid的关系" class="nav-link" data-scroll-target="#什么是rfid什么是epc简述epc和rfid的关系">3. 什么是RFID？什么是EPC？简述EPC和RFID的关系。</a>
+  <ul class="collapse">
+  <li><a href="#考点-2" id="toc-考点-2" class="nav-link" data-scroll-target="#考点-2">考点</a></li>
+  <li><a href="#答案逻辑-2" id="toc-答案逻辑-2" class="nav-link" data-scroll-target="#答案逻辑-2">答案逻辑</a></li>
+  <li><a href="#背诵关键词-2" id="toc-背诵关键词-2" class="nav-link" data-scroll-target="#背诵关键词-2">背诵关键词</a></li>
+  <li><a href="#简化背诵版-2" id="toc-简化背诵版-2" class="nav-link" data-scroll-target="#简化背诵版-2">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#简述物联网的起源" id="toc-简述物联网的起源" class="nav-link" data-scroll-target="#简述物联网的起源">4. 简述物联网的起源。</a>
+  <ul class="collapse">
+  <li><a href="#考点-3" id="toc-考点-3" class="nav-link" data-scroll-target="#考点-3">考点</a></li>
+  <li><a href="#答案逻辑-3" id="toc-答案逻辑-3" class="nav-link" data-scroll-target="#答案逻辑-3">答案逻辑</a></li>
+  <li><a href="#背诵关键词-3" id="toc-背诵关键词-3" class="nav-link" data-scroll-target="#背诵关键词-3">背诵关键词</a></li>
+  <li><a href="#简化背诵版-3" id="toc-简化背诵版-3" class="nav-link" data-scroll-target="#简化背诵版-3">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#试述物联网的国内外发展现状" id="toc-试述物联网的国内外发展现状" class="nav-link" data-scroll-target="#试述物联网的国内外发展现状">5. 试述物联网的国内外发展现状。</a>
+  <ul class="collapse">
+  <li><a href="#考点-4" id="toc-考点-4" class="nav-link" data-scroll-target="#考点-4">考点</a></li>
+  <li><a href="#答案逻辑-4" id="toc-答案逻辑-4" class="nav-link" data-scroll-target="#答案逻辑-4">答案逻辑</a></li>
+  <li><a href="#背诵关键词-4" id="toc-背诵关键词-4" class="nav-link" data-scroll-target="#背诵关键词-4">背诵关键词</a></li>
+  <li><a href="#简化背诵版-4" id="toc-简化背诵版-4" class="nav-link" data-scroll-target="#简化背诵版-4">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#分析物联网发展过程中所面临的主要问题和可采取的措施" id="toc-分析物联网发展过程中所面临的主要问题和可采取的措施" class="nav-link" data-scroll-target="#分析物联网发展过程中所面临的主要问题和可采取的措施">6. 分析物联网发展过程中所面临的主要问题和可采取的措施。</a>
+  <ul class="collapse">
+  <li><a href="#考点-5" id="toc-考点-5" class="nav-link" data-scroll-target="#考点-5">考点</a></li>
+  <li><a href="#答案逻辑-5" id="toc-答案逻辑-5" class="nav-link" data-scroll-target="#答案逻辑-5">答案逻辑</a></li>
+  <li><a href="#背诵关键词-5" id="toc-背诵关键词-5" class="nav-link" data-scroll-target="#背诵关键词-5">背诵关键词</a></li>
+  <li><a href="#简化背诵版-5" id="toc-简化背诵版-5" class="nav-link" data-scroll-target="#简化背诵版-5">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#简述物联网技术的主要应用领域并举出几个实例" id="toc-简述物联网技术的主要应用领域并举出几个实例" class="nav-link" data-scroll-target="#简述物联网技术的主要应用领域并举出几个实例">7. 简述物联网技术的主要应用领域，并举出几个实例。</a>
+  <ul class="collapse">
+  <li><a href="#考点-6" id="toc-考点-6" class="nav-link" data-scroll-target="#考点-6">考点</a></li>
+  <li><a href="#答案逻辑-6" id="toc-答案逻辑-6" class="nav-link" data-scroll-target="#答案逻辑-6">答案逻辑</a></li>
+  <li><a href="#背诵关键词-6" id="toc-背诵关键词-6" class="nav-link" data-scroll-target="#背诵关键词-6">背诵关键词</a></li>
+  <li><a href="#简化背诵版-6" id="toc-简化背诵版-6" class="nav-link" data-scroll-target="#简化背诵版-6">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#利用物联网技术设计一种智能物流的解决方案" id="toc-利用物联网技术设计一种智能物流的解决方案" class="nav-link" data-scroll-target="#利用物联网技术设计一种智能物流的解决方案">8. 利用物联网技术，设计一种智能物流的解决方案。</a>
+  <ul class="collapse">
+  <li><a href="#考点-7" id="toc-考点-7" class="nav-link" data-scroll-target="#考点-7">考点</a></li>
+  <li><a href="#答案逻辑-7" id="toc-答案逻辑-7" class="nav-link" data-scroll-target="#答案逻辑-7">答案逻辑</a></li>
+  <li><a href="#背诵关键词-7" id="toc-背诵关键词-7" class="nav-link" data-scroll-target="#背诵关键词-7">背诵关键词</a></li>
+  <li><a href="#简化背诵版-7" id="toc-简化背诵版-7" class="nav-link" data-scroll-target="#简化背诵版-7">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#什么是工业4.0简述工业4.0的主要特征" id="toc-什么是工业4.0简述工业4.0的主要特征" class="nav-link" data-scroll-target="#什么是工业4.0简述工业4.0的主要特征">9. 什么是工业4.0？简述工业4.0的主要特征。</a>
+  <ul class="collapse">
+  <li><a href="#考点-8" id="toc-考点-8" class="nav-link" data-scroll-target="#考点-8">考点</a></li>
+  <li><a href="#答案逻辑-8" id="toc-答案逻辑-8" class="nav-link" data-scroll-target="#答案逻辑-8">答案逻辑</a></li>
+  <li><a href="#背诵关键词-8" id="toc-背诵关键词-8" class="nav-link" data-scroll-target="#背诵关键词-8">背诵关键词</a></li>
+  <li><a href="#简化背诵版-8" id="toc-简化背诵版-8" class="nav-link" data-scroll-target="#简化背诵版-8">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#简述四次工业革命的发展历程" id="toc-简述四次工业革命的发展历程" class="nav-link" data-scroll-target="#简述四次工业革命的发展历程">10. 简述四次工业革命的发展历程。</a>
+  <ul class="collapse">
+  <li><a href="#考点-9" id="toc-考点-9" class="nav-link" data-scroll-target="#考点-9">考点</a></li>
+  <li><a href="#答案逻辑-9" id="toc-答案逻辑-9" class="nav-link" data-scroll-target="#答案逻辑-9">答案逻辑</a></li>
+  <li><a href="#背诵关键词-9" id="toc-背诵关键词-9" class="nav-link" data-scroll-target="#背诵关键词-9">背诵关键词</a></li>
+  <li><a href="#简化背诵版-9" id="toc-简化背诵版-9" class="nav-link" data-scroll-target="#简化背诵版-9">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#什么是中国制造2025其提出的目标是什么" id="toc-什么是中国制造2025其提出的目标是什么" class="nav-link" data-scroll-target="#什么是中国制造2025其提出的目标是什么">11. 什么是中国制造2025？其提出的目标是什么？</a>
+  <ul class="collapse">
+  <li><a href="#考点-10" id="toc-考点-10" class="nav-link" data-scroll-target="#考点-10">考点</a></li>
+  <li><a href="#答案逻辑-10" id="toc-答案逻辑-10" class="nav-link" data-scroll-target="#答案逻辑-10">答案逻辑</a></li>
+  <li><a href="#背诵关键词-10" id="toc-背诵关键词-10" class="nav-link" data-scroll-target="#背诵关键词-10">背诵关键词</a></li>
+  <li><a href="#简化背诵版-10" id="toc-简化背诵版-10" class="nav-link" data-scroll-target="#简化背诵版-10">简化背诵版</a></li>
+  </ul></li>
+  <li><a href="#简述物联网云计算大数据和人工智能的相互关系" id="toc-简述物联网云计算大数据和人工智能的相互关系" class="nav-link" data-scroll-target="#简述物联网云计算大数据和人工智能的相互关系">12. 简述物联网、云计算、大数据和人工智能的相互关系。</a>
+  <ul class="collapse">
+  <li><a href="#考点-11" id="toc-考点-11" class="nav-link" data-scroll-target="#考点-11">考点</a></li>
+  <li><a href="#答案逻辑-11" id="toc-答案逻辑-11" class="nav-link" data-scroll-target="#答案逻辑-11">答案逻辑</a></li>
+  <li><a href="#背诵关键词-11" id="toc-背诵关键词-11" class="nav-link" data-scroll-target="#背诵关键词-11">背诵关键词</a></li>
+  <li><a href="#简化背诵版-11" id="toc-简化背诵版-11" class="nav-link" data-scroll-target="#简化背诵版-11">简化背诵版</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">第1章 绪论</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="一选择题" class="level1">
+<h1>一、选择题</h1>
+<ol type="1">
+<li>《未来之路》的作者是： <strong>答案：B. 比尔·盖茨</strong></li>
+<li>智慧地球的提出者是： <strong>答案：C. 彭明盛</strong></li>
+<li>产品电子编码（Electronic Product Code，EPC）是由如下机构最早提出的： <strong>答案：A. 麻省理工学院</strong></li>
+<li>2009年8月7日，时任国务院总理在无锡微纳传感网工程技术研发中心视察时提出了： <strong>答案：A. 感知中国</strong></li>
+<li>2015年3月5日，时任总理在全国两会上作《政府工作报告》时首次提出： <strong>答案：C. 中国制造2025</strong></li>
+<li>RFID系统中，无源标签的能耗从何而来： <strong>答案：B. 磁场</strong></li>
+<li>下面不属于物联网感知技术的是： <strong>答案：D. 蓝牙</strong></li>
+<li>目前流行的智能手机的计步功能主要通过如下传感器实现： <strong>答案：A. 加速度</strong></li>
+<li>物联网的英文缩写为（）。 <strong>答案：B. IoT</strong></li>
+<li>中国智能制造的典型创新性成果包括： <strong>答案：A. 空中造楼机；B. 穿隧道架桥机；C. 隧道掘进机</strong></li>
+</ol>
+<hr>
+</section>
+<section id="二简答题" class="level1">
+<h1>二、简答题</h1>
+<section id="什么是物联网物联网中的物主要指什么" class="level2">
+<h2 class="anchored" data-anchor-id="什么是物联网物联网中的物主要指什么">1. 什么是物联网？物联网中的“物”主要指什么？</h2>
+<section id="考点" class="level3">
+<h3 class="anchored" data-anchor-id="考点">考点</h3>
+<p>这题考的是<strong>物联网定义 + “物”的范围</strong>。</p>
+</section>
+<section id="答案逻辑" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑">答案逻辑</h3>
+<p>完整答案可以拆成三层：</p>
+<p>第一层：用什么技术？ RFID、传感器、红外感应器、GPS、激光扫描器等信息采集设备。</p>
+<p>第二层：怎么连接？ 按约定协议，把任何物品与互联网连接起来。</p>
+<p>第三层：实现什么功能？ 信息交换和通信，实现智能化识别、定位、跟踪、监控和管理。</p>
+<p>“物”不仅指电子产品，也包括食物、服装、零部件、文化用品等非电子类物品。</p>
+</section>
+<section id="背诵关键词" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词">背诵关键词</h3>
+<p><strong>采集设备 — 协议连接 — 信息交换 — 智能识别定位跟踪监控管理 — 电子与非电子物品</strong></p>
+</section>
+<section id="简化背诵版" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版">简化背诵版</h3>
+<p>物联网是利用RFID、传感器、GPS等信息采集设备，按照约定协议把物品与互联网连接起来，进行信息交换和通信，实现智能化识别、定位、跟踪、监控和管理的网络。其中“物”既包括电子产品，也包括食物、服装、零部件、文化用品等非电子物品。</p>
+<hr>
+</section>
+</section>
+<section id="简述物联网的主要特征和每个特征的具体含义" class="level2">
+<h2 class="anchored" data-anchor-id="简述物联网的主要特征和每个特征的具体含义">2. 简述物联网的主要特征和每个特征的具体含义。</h2>
+<section id="考点-1" class="level3">
+<h3 class="anchored" data-anchor-id="考点-1">考点</h3>
+<p>这题考的是<strong>四个特征</strong>。</p>
+</section>
+<section id="答案逻辑-1" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-1">答案逻辑</h3>
+<p>原答案只给了四个关键词： <strong>全面感知、可靠传递、智能处理、深度应用</strong>。</p>
+<p>考试时如果让“具体含义”，你可以扩展记忆：</p>
+<p>全面感知：通过传感器、RFID等获取物体信息。 可靠传递：通过网络把感知信息准确、安全地传输。 智能处理：利用云计算、大数据、人工智能等处理信息。 深度应用：把处理结果用于交通、物流、制造、医疗等实际场景。</p>
+</section>
+<section id="背诵关键词-1" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-1">背诵关键词</h3>
+<p><strong>感知 — 传递 — 处理 — 应用</strong></p>
+</section>
+<section id="简化背诵版-1" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-1">简化背诵版</h3>
+<p>物联网具有全面感知、可靠传递、智能处理和深度应用四个主要特征。全面感知是获取物体信息，可靠传递是把信息通过网络传输，智能处理是对数据进行分析处理，深度应用是将处理结果用于实际行业和生活场景。</p>
+<hr>
+</section>
+</section>
+<section id="什么是rfid什么是epc简述epc和rfid的关系" class="level2">
+<h2 class="anchored" data-anchor-id="什么是rfid什么是epc简述epc和rfid的关系">3. 什么是RFID？什么是EPC？简述EPC和RFID的关系。</h2>
+<section id="考点-2" class="level3">
+<h3 class="anchored" data-anchor-id="考点-2">考点</h3>
+<p>这题考的是<strong>两个概念 + 一个关系</strong>。</p>
+</section>
+<section id="答案逻辑-2" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-2">答案逻辑</h3>
+<p>RFID：射频识别。 EPC：产品电子编码。 关系：RFID使用的编码技术是EPC，二者相互关联。</p>
+</section>
+<section id="背诵关键词-2" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-2">背诵关键词</h3>
+<p><strong>RFID=射频识别；EPC=产品电子编码；RFID用EPC编码</strong></p>
+</section>
+<section id="简化背诵版-2" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-2">简化背诵版</h3>
+<p>RFID是射频识别的缩写，EPC是产品电子编码的缩写。EPC为物品提供编码标识，RFID通过射频识别技术读取和识别这些编码，因此EPC和RFID相互关联。</p>
+<hr>
+</section>
+</section>
+<section id="简述物联网的起源" class="level2">
+<h2 class="anchored" data-anchor-id="简述物联网的起源">4. 简述物联网的起源。</h2>
+<section id="考点-3" class="level3">
+<h3 class="anchored" data-anchor-id="考点-3">考点</h3>
+<p>这题考的是<strong>起源时间 + 代表人物/著作</strong>。</p>
+</section>
+<section id="答案逻辑-3" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-3">答案逻辑</h3>
+<p>时间：1995年。 人物：比尔·盖茨。 著作：《未来之路》。 内容：对信息技术未来发展进行了预测。</p>
+</section>
+<section id="背诵关键词-3" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-3">背诵关键词</h3>
+<p><strong>1995 — 比尔·盖茨 —《未来之路》— 信息技术未来预测</strong></p>
+</section>
+<section id="简化背诵版-3" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-3">简化背诵版</h3>
+<p>物联网的起源可以追溯到1995年。比尔·盖茨在《未来之路》一书中对信息技术未来的发展进行了预测，其中包含了类似物联网思想的内容。</p>
+<hr>
+</section>
+</section>
+<section id="试述物联网的国内外发展现状" class="level2">
+<h2 class="anchored" data-anchor-id="试述物联网的国内外发展现状">5. 试述物联网的国内外发展现状。</h2>
+<section id="考点-4" class="level3">
+<h3 class="anchored" data-anchor-id="考点-4">考点</h3>
+<p>这题考的是<strong>国际发展节点</strong>，尤其是ITU报告。</p>
+</section>
+<section id="答案逻辑-4" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-4">答案逻辑</h3>
+<p>核心时间：2005年。 机构：国际电信联盟ITU。 文件：《ITU互联网研究报告2005：物联网》。 发展路径：互联网 → 移动互联网 → 物联网。 连接目标变化：任何时间、任何地点连接任何人 → 连接任何物品。 结论：万物连接形成物联网。</p>
+</section>
+<section id="背诵关键词-4" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-4">背诵关键词</h3>
+<p><strong>2005 — ITU — 互联网到移动互联网再到物联网 — 连接人到连接物</strong></p>
+</section>
+<section id="简化背诵版-4" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-4">简化背诵版</h3>
+<p>2005年，国际电信联盟ITU发布《ITU互联网研究报告2005：物联网》，指出网络技术正沿着“互联网—移动互联网—物联网”的轨迹发展。信息通信技术的目标也从任何时间、任何地点连接任何人，发展到连接任何物品，万物连接就形成了物联网。</p>
+<hr>
+</section>
+</section>
+<section id="分析物联网发展过程中所面临的主要问题和可采取的措施" class="level2">
+<h2 class="anchored" data-anchor-id="分析物联网发展过程中所面临的主要问题和可采取的措施">6. 分析物联网发展过程中所面临的主要问题和可采取的措施。</h2>
+<section id="考点-5" class="level3">
+<h3 class="anchored" data-anchor-id="考点-5">考点</h3>
+<p>这题考的是<strong>发展问题分类</strong>。</p>
+</section>
+<section id="答案逻辑-5" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-5">答案逻辑</h3>
+<p>原答案列出五类问题： 政策、标准、安全、技术、商业模式。</p>
+<p>你背的时候可以理解成：</p>
+<p>政策：需要国家规划和监管。 标准：不同设备和平台要统一规范。 安全：数据、隐私、系统安全要保障。 技术：传感、通信、计算等技术仍需突破。 商业模式：如何落地盈利和推广。</p>
+</section>
+<section id="背诵关键词-5" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-5">背诵关键词</h3>
+<p><strong>政策、标准、安全、技术、商业模式</strong></p>
+</section>
+<section id="简化背诵版-5" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-5">简化背诵版</h3>
+<p>物联网发展虽然迅速，但仍面临政策、标准、安全、技术和商业模式等问题。应通过完善政策法规、统一技术标准、加强安全防护、突破关键技术和探索成熟商业模式等措施推动物联网健康发展。</p>
+<hr>
+</section>
+</section>
+<section id="简述物联网技术的主要应用领域并举出几个实例" class="level2">
+<h2 class="anchored" data-anchor-id="简述物联网技术的主要应用领域并举出几个实例">7. 简述物联网技术的主要应用领域，并举出几个实例。</h2>
+<section id="考点-6" class="level3">
+<h3 class="anchored" data-anchor-id="考点-6">考点</h3>
+<p>这题考的是<strong>生活应用举例</strong>。</p>
+</section>
+<section id="答案逻辑-6" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-6">答案逻辑</h3>
+<p>原答案强调物联网已经深入生活。 举例包括： 二维条形码支付、刷卡乘车、不停车收费、手机导航、手机计步。</p>
+</section>
+<section id="背诵关键词-6" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-6">背诵关键词</h3>
+<p><strong>支付、交通、收费、导航、计步</strong></p>
+</section>
+<section id="简化背诵版-6" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-6">简化背诵版</h3>
+<p>物联网技术已经广泛应用于日常生活和社会管理中。例如二维条形码支付、刷卡乘车、不停车收费、手机导航和手机计步等，都与物联网技术密切相关。</p>
+<hr>
+</section>
+</section>
+<section id="利用物联网技术设计一种智能物流的解决方案" class="level2">
+<h2 class="anchored" data-anchor-id="利用物联网技术设计一种智能物流的解决方案">8. 利用物联网技术，设计一种智能物流的解决方案。</h2>
+<section id="考点-7" class="level3">
+<h3 class="anchored" data-anchor-id="考点-7">考点</h3>
+<p>这题考的是<strong>物联网在物流中的应用设计</strong>。</p>
+</section>
+<section id="答案逻辑-7" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-7">答案逻辑</h3>
+<p>这题可以按“目标—手段—效果”来背：</p>
+<p>目标：实现物流过程智能化、自动化、高效化管理。 手段：实时监控、数据采集、智能分析。 效果：提高物流效率、降低成本、增强竞争力。</p>
+</section>
+<section id="背诵关键词-7" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-7">背诵关键词</h3>
+<p><strong>智能化、自动化、高效化 — 实时监控、数据采集、智能分析 — 提效降本</strong></p>
+</section>
+<section id="简化背诵版-7" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-7">简化背诵版</h3>
+<p>智能物流解决方案的核心是利用物联网技术实现物流过程的智能化、自动化和高效化管理。通过对运输、仓储、配送等环节进行实时监控、数据采集和智能分析，可以提高物流效率，降低成本，增强企业竞争力。</p>
+<hr>
+</section>
+</section>
+<section id="什么是工业4.0简述工业4.0的主要特征" class="level2">
+<h2 class="anchored" data-anchor-id="什么是工业4.0简述工业4.0的主要特征">9. 什么是工业4.0？简述工业4.0的主要特征。</h2>
+<section id="考点-8" class="level3">
+<h3 class="anchored" data-anchor-id="考点-8">考点</h3>
+<p>这题考的是<strong>工业4.0核心 + 目标</strong>。</p>
+</section>
+<section id="答案逻辑-8" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-8">答案逻辑</h3>
+<p>核心：物联网。 目标：虚拟生产与现实生产环境有效融合。 结果：提高企业生产率。</p>
+<p>你可以补充理解：工业4.0强调智能制造、互联互通、人机物融合。</p>
+</section>
+<section id="背诵关键词-8" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-8">背诵关键词</h3>
+<p><strong>物联网 — 虚拟生产 — 现实生产 — 融合 — 提高生产率</strong></p>
+</section>
+<section id="简化背诵版-8" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-8">简化背诵版</h3>
+<p>工业4.0是以物联网为核心的新一轮工业革命，其目标是实现虚拟生产与现实生产环境的有效融合，从而提高企业生产率，推动制造业向智能化方向发展。</p>
+<hr>
+</section>
+</section>
+<section id="简述四次工业革命的发展历程" class="level2">
+<h2 class="anchored" data-anchor-id="简述四次工业革命的发展历程">10. 简述四次工业革命的发展历程。</h2>
+<section id="考点-9" class="level3">
+<h3 class="anchored" data-anchor-id="考点-9">考点</h3>
+<p>这题考的是<strong>四次工业革命时间线</strong>。</p>
+</section>
+<section id="答案逻辑-9" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-9">答案逻辑</h3>
+<p>按顺序背：</p>
+<p>第一次：1760—1840，蒸汽时代。 第二次：1840—1950，电气时代。 第三次：二战之后，信息时代。 第四次：1998年之后，物联网时代 / 绿色工业革命 / 人-机-物深度融合。</p>
+</section>
+<section id="背诵关键词-9" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-9">背诵关键词</h3>
+<p><strong>蒸汽 — 电气 — 信息 — 物联网 / 人机物融合</strong></p>
+</section>
+<section id="简化背诵版-9" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-9">简化背诵版</h3>
+<p>第一次工业革命是1760—1840年的蒸汽时代；第二次工业革命是1840—1950年的电气时代；第三次工业革命是二战之后的信息时代；第四次工业革命是1998年之后的物联网时代。第四次工业革命由能源、资源、生态和气候等全球危机推动，其核心是“人-机-物”深度融合。</p>
+<hr>
+</section>
+</section>
+<section id="什么是中国制造2025其提出的目标是什么" class="level2">
+<h2 class="anchored" data-anchor-id="什么是中国制造2025其提出的目标是什么">11. 什么是中国制造2025？其提出的目标是什么？</h2>
+<section id="考点-10" class="level3">
+<h3 class="anchored" data-anchor-id="考点-10">考点</h3>
+<p>这题考的是<strong>中国制造2025的性质和意义</strong>。</p>
+</section>
+<section id="答案逻辑-10" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-10">答案逻辑</h3>
+<p>文件：《中国制造2025》。 发布主体：国务院。 时间：2015年5月。 性质：部署全面推进实施制造强国的战略文件。 定位：中国实施制造强国战略第一个十年的行动纲领。 意义：推动国家工业制造现代化。</p>
+</section>
+<section id="背诵关键词-10" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-10">背诵关键词</h3>
+<p><strong>国务院 — 2015年5月 — 制造强国 — 第一个十年行动纲领 — 工业制造现代化</strong></p>
+</section>
+<section id="简化背诵版-10" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-10">简化背诵版</h3>
+<p>《中国制造2025》是国务院于2015年5月印发的部署全面推进制造强国战略的文件，是中国实施制造强国战略第一个十年的行动纲领，对推动国家工业制造现代化具有重要影响。</p>
+<hr>
+</section>
+</section>
+<section id="简述物联网云计算大数据和人工智能的相互关系" class="level2">
+<h2 class="anchored" data-anchor-id="简述物联网云计算大数据和人工智能的相互关系">12. 简述物联网、云计算、大数据和人工智能的相互关系。</h2>
+<section id="考点-11" class="level3">
+<h3 class="anchored" data-anchor-id="考点-11">考点</h3>
+<p>这题考的是<strong>四种技术之间的关系</strong>。</p>
+</section>
+<section id="答案逻辑-11" class="level3">
+<h3 class="anchored" data-anchor-id="答案逻辑-11">答案逻辑</h3>
+<p>这题最好背成一条链：</p>
+<p>物联网：获取数据。 云计算：存储数据。 大数据：分析数据。 人工智能：反馈控制。 四者共同构成闭环控制系统，融合物理世界和信息世界。</p>
+</section>
+<section id="背诵关键词-11" class="level3">
+<h3 class="anchored" data-anchor-id="背诵关键词-11">背诵关键词</h3>
+<p><strong>物联网取数 — 云计算存数 — 大数据析数 — 人工智能控数 — 闭环系统</strong></p>
+</section>
+<section id="简化背诵版-11" class="level3">
+<h3 class="anchored" data-anchor-id="简化背诵版-11">简化背诵版</h3>
+<p>物联网是数据获取的基础，云计算是数据存储的核心，大数据是数据分析的利器，人工智能是反馈控制的关键。四者共同构成完整的闭环控制系统，将物理世界和信息世界有机融合在一起。</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="前言">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">前言</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch2_物联网体系结构.html" class="pagination-link" aria-label="第2章 物联网体系结构">
+        <span class="nav-page-text"><span class="chapter-title">第2章 物联网体系结构</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
