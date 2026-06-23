@@ -1,0 +1,31 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "物联网系统习题题库"
+  subtitle: "物联网系统必修课习题与解析"
+  author: "hugswangyu"
+  date: "2026-06-23"
+  search: true
+  repo-url: https://github.com/hugswangyu/iot-exam-prep
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - ch1_绪论.md
+    - ch2_物联网体系结构.md
+    - ch3_传感与检测技术.md
+    - ch4_标识与定位技术.md
+    - ch5_物联网通信技术.md
+    - ch6_物联网数据处理.md
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    toc-location: right
+    number-sections: false
+    anchor-sections: true
+    smooth-scroll: true
